@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Estudiante",
+  "description": "Esquema para estudiantes en el sistema de gestión",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "ID único del estudiante"
+    },
+    "nombre": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100,
+      "description": "Nombre completo del estudiante"
+    },
+    "matricula": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{6,10}$",
+      "description": "Matrícula única (ej: A123456)"
+    },
+    "carrera": {
+      "type": "string",
+      "enum": [
+        "Ingeniería de Sistemas",
+        "Ingeniería Civil",
+        "Medicina",
+        "Derecho",
+        "Administración",
+        "Arquitectura",
+        "Contabilidad",
+        "Psicología"
+      ]
+    },
+    "semestre": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "telefono": {
+      "type": "string",
+      "pattern": "^[0-9]{10}$"
+    },
+    "fecha_nacimiento": {
+      "type": "string",
+      "format": "date"
+    },
+    "activo": {
+      "type": "boolean",
+      "default": true
+    },
+    "fecha_creacion": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fecha_actualizacion": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["nombre", "matricula", "carrera", "semestre", "email"],
+  "additionalProperties": false
+}

@@ -1,0 +1,31 @@
+{
+  "name": "mini-gestor-recursos",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
+    "lint": "prettier --check . && eslint .",
+    "format": "prettier --write .",
+    "db:seed": "node -e \"import('./src/lib/server/db/seed.js').then(m => m.seedDatabase())\"",
+    "db:reset": "rm -f data/database.json && npm run db:seed",
+    "db:backup": "cp data/database.json data/backup/backup-$(date +%Y%m%d-%H%M%S).json",
+    "db:stats": "curl -s http://localhost:5173/api/db?action=stats | jq .",
+    "db:init": "npm run db:seed && echo 'Base de datos inicializada'"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-auto": "^3.0.0",
+    "@sveltejs/kit": "^2.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-svelte": "^2.36.0",
+    "prettier": "^3.1.1",
+    "prettier-plugin-svelte": "^3.1.2",
+    "svelte": "^4.2.7",
+    "svelte-check": "^3.6.0",
+    "vite": "^5.0.3"
+  }
+}
